@@ -29,6 +29,11 @@ type reactionRequest struct {
 	Reaction  []ReactionType `json:"reaction"`
 }
 
+type deleteRequest struct {
+	ChatID    int64 `json:"chat_id"`
+	MessageID int64 `json:"message_id"`
+}
+
 // GetMe returns the account of the bot, as Telegram sees it.
 func (c *Client) GetMe(ctx context.Context) (User, error) {
 	var account User
@@ -105,6 +110,12 @@ func (c *Client) SetMessageReaction(ctx context.Context, chatID, messageID int64
 		request.Reaction = []ReactionType{{Type: reactionEmoji, Emoji: emoji}}
 	}
 	return c.api.call(ctx, "setMessageReaction", request, nil)
+}
+
+// DeleteMessage deletes the message messageID of chatID. A bot deletes its
+// own messages in any chat it is in, within 48 hours of sending them.
+func (c *Client) DeleteMessage(ctx context.Context, chatID, messageID int64) error {
+	return c.api.call(ctx, "deleteMessage", deleteRequest{ChatID: chatID, MessageID: messageID}, nil)
 }
 
 // AnswerCallbackQuery acknowledges a button press, which stops the loading

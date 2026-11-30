@@ -46,6 +46,7 @@ for {
 | `EditMessageReplyMarkup(ctx, EditMessageReplyMarkup)` | `editMessageReplyMarkup` |
 | `SendMessageDraft(ctx, MessageDraft)` | `sendMessageDraft` |
 | `SetMessageReaction(ctx, chatID, messageID, emoji)` | `setMessageReaction`, an empty emoji clears it |
+| `DeleteMessage(ctx, chatID, messageID)` | `deleteMessage` |
 | `AnswerCallbackQuery(ctx, CallbackAnswer)` | `answerCallbackQuery` |
 | `GetFile(ctx, fileID)` | `getFile` |
 | `Download(ctx, filePath, limit, dst)` | `GET /file/bot<token>/<path>`, capped at `limit` bytes |
