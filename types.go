@@ -25,6 +25,14 @@ type Message struct {
 	IsTopicMessage  bool        `json:"is_topic_message,omitempty"`
 	Document        *Document   `json:"document,omitempty"`
 	Photo           []PhotoSize `json:"photo,omitempty"`
+	ForwardOrigin   *Origin     `json:"forward_origin,omitempty"`
+}
+
+// Origin is where a forwarded message first came from: its Type is user,
+// hidden_user, chat or channel, and Date the Unix time it was first sent.
+type Origin struct {
+	Type string `json:"type"`
+	Date int64  `json:"date"`
 }
 
 // User is a Telegram account, the bot itself included.
