@@ -28,6 +28,18 @@ func TestGetMeDecodesTheBotAccount(t *testing.T) {
 	}
 }
 
+func TestGetUpdatesReadsWhereAForwardCameFrom(t *testing.T) {
+	bot := newFakeBot(t, okReply(`[{"update_id":5,"message":{"message_id":7,"chat":{"id":1,"type":"private"},"text":"hi","forward_origin":{"type":"user","date":1700000000}}},{"update_id":6,"message":{"message_id":8,"chat":{"id":1,"type":"private"},"text":"own"}}]`))
+
+	updates, err := bot.client().GetUpdates(t.Context(), 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(updates) != 2 || updates[0].Message.ForwardOrigin == nil || *updates[0].Message.ForwardOrigin != (Origin{Type: "user", Date: 1700000000}) || updates[1].Message.ForwardOrigin != nil {
+		t.Fatalf("updates = %+v, want the origin of the forward alone", updates)
+	}
+}
+
 func TestGetUpdatesLongPollsWithTheRequestedWindow(t *testing.T) {
 	cases := []struct {
 		name     string
