@@ -167,6 +167,18 @@ func TestSetMessageReactionEmptyEmojiClearsTheReaction(t *testing.T) {
 	}
 }
 
+func TestDeleteMessageNamesTheChatAndTheMessage(t *testing.T) {
+	bot := newFakeBot(t, okReply(`true`))
+
+	if err := bot.client().DeleteMessage(t.Context(), 1, 2); err != nil {
+		t.Fatal(err)
+	}
+
+	if got := bot.recorded()[0]; got.path != "/bot"+testToken+"/deleteMessage" || got.body != `{"chat_id":1,"message_id":2}` {
+		t.Errorf("request = %s %s", got.path, got.body)
+	}
+}
+
 func TestAnswerCallbackQuerySendsTheAcknowledgement(t *testing.T) {
 	bot := newFakeBot(t, okReply(`true`))
 
