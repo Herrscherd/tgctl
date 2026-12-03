@@ -10,6 +10,7 @@ HTTP request. `GetUpdates` makes a single long poll; the loop that calls it, its
 backoff and its shutdown belong to the caller.
 
 ```sh
+go env -w GOPRIVATE=github.com/Herrscherd/*
 go get github.com/Herrscherd/tgctl
 ```
 
