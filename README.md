@@ -50,6 +50,7 @@ for {
 | `DeleteMessage(ctx, chatID, messageID)` | `deleteMessage` |
 | `AnswerCallbackQuery(ctx, CallbackAnswer)` | `answerCallbackQuery` |
 | `GetFile(ctx, fileID)` | `getFile` |
+| `GetChat(ctx, chatID)` | `getChat` |
 | `Download(ctx, filePath, limit, dst)` | `GET /file/bot<token>/<path>`, capped at `limit` bytes |
 
 Wire types (`Update`, `Message`, `User`, `Chat`, `Entity`, `Document`,

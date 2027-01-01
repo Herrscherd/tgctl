@@ -34,6 +34,18 @@ type deleteRequest struct {
 	MessageID int64 `json:"message_id"`
 }
 
+type chatRequest struct {
+	ChatID int64 `json:"chat_id"`
+}
+
+// GetChat returns what Telegram knows of a chat, such as its title. Telegram
+// refuses a chat the bot never met.
+func (c *Client) GetChat(ctx context.Context, chatID int64) (Chat, error) {
+	var chat Chat
+	err := c.api.call(ctx, "getChat", chatRequest{ChatID: chatID}, &chat)
+	return chat, err
+}
+
 // GetMe returns the account of the bot, as Telegram sees it.
 func (c *Client) GetMe(ctx context.Context) (User, error) {
 	var account User
