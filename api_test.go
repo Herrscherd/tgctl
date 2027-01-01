@@ -203,6 +203,22 @@ func TestAnswerCallbackQuerySendsTheAcknowledgement(t *testing.T) {
 	}
 }
 
+func TestGetChatReturnsTheTitleOfAGroup(t *testing.T) {
+	bot := newFakeBot(t, okReply(`{"id":-1007,"type":"supergroup","title":"ops"}`))
+
+	chat, err := bot.client().GetChat(t.Context(), -1007)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if want := (Chat{ID: -1007, Type: "supergroup", Title: "ops"}); chat != want {
+		t.Errorf("chat = %+v, want %+v", chat, want)
+	}
+	if got := bot.recorded()[0].body; got != `{"chat_id":-1007}` {
+		t.Errorf("body = %s", got)
+	}
+}
+
 func TestGetFileReturnsThePathToDownload(t *testing.T) {
 	bot := newFakeBot(t, okReply(`{"file_id":"f1","file_size":12,"file_path":"documents/a.txt"}`))
 
